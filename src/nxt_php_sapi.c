@@ -282,67 +282,70 @@ PHP_FUNCTION(fastcgi_finish_request)
     RETURN_TRUE;
 }
 
-
 static sapi_module_struct  nxt_php_sapi_module =
 {
-    (char *) "cli-server",
-    (char *) "unit",
+    .name = (char *) "cli-server",
+    .pretty_name = (char *) "unit",
 
-    nxt_php_startup,             /* startup */
-    php_module_shutdown_wrapper, /* shutdown */
+    .startup = nxt_php_startup,             /* startup */
+    .shutdown = php_module_shutdown_wrapper, /* shutdown */
 
-    NULL,                        /* activate */
-    NULL,                        /* deactivate */
+    .activate = NULL,                        /* activate */
+    .deactivate = NULL,                      /* deactivate */
 
-    nxt_php_unbuffered_write,    /* unbuffered write */
-    NULL,                        /* flush */
-    NULL,                        /* get uid */
-    NULL,                        /* getenv */
+    .ub_write = nxt_php_unbuffered_write,    /* unbuffered write */
+    .flush = NULL,                           /* flush */
+    .get_uid = NULL,                         /* get uid */
+    .getenv = NULL,                          /* getenv */
 
-    php_error,                   /* error handler */
+    .error_handler = php_error,              /* error handler */
 
-    NULL,                        /* header handler */
-    nxt_php_send_headers,        /* send headers handler */
-    NULL,                        /* send header handler */
+    .header_handler = NULL,                  /* header handler */
+    .send_headers = nxt_php_send_headers,    /* send headers handler */
+    .send_header = NULL,                     /* send header handler */
 
-    nxt_php_read_post,           /* read POST data */
-    nxt_php_read_cookies,        /* read Cookies */
+    .read_post = nxt_php_read_post,          /* read POST data */
+    .read_cookies = nxt_php_read_cookies,    /* read Cookies */
 
-    nxt_php_register_variables,  /* register server variables */
-    nxt_php_log_message,         /* log message */
-    NULL,                        /* get request time */
-    NULL,                        /* terminate process */
+    .register_server_variables = nxt_php_register_variables,
+    .log_message = nxt_php_log_message,      /* log message */
+    .get_request_time = NULL,                /* get request time */
+    .terminate_process = NULL,               /* terminate process */
 
-    NULL,                        /* php_ini_path_override */
+    .php_ini_path_override = NULL,           /* php_ini_path_override */
+
 #ifdef NXT_HAVE_PHP_INTERRUPTS
-    NULL,                        /* block_interruptions */
-    NULL,                        /* unblock_interruptions */
+    .block_interruptions = NULL,             /* block_interruptions */
+    .unblock_interruptions = NULL,           /* unblock_interruptions */
 #endif
-    NULL,                        /* default_post_reader */
-    NULL,                        /* treat_data */
-    NULL,                        /* executable_location */
 
-    0,                           /* php_ini_ignore */
+    .default_post_reader = NULL,             /* default_post_reader */
+    .treat_data = NULL,                      /* treat_data */
+    .executable_location = NULL,             /* executable_location */
+
+    .php_ini_ignore = 0,                     /* php_ini_ignore */
+
 #ifdef NXT_HAVE_PHP_IGNORE_CWD
-    1,                           /* php_ini_ignore_cwd */
+    .php_ini_ignore_cwd = 1,                 /* php_ini_ignore_cwd */
 #endif
-    NULL,                        /* get_fd */
 
-    NULL,                        /* force_http_10 */
+    .get_fd = NULL,                          /* get_fd */
+    .force_http_10 = NULL,                   /* force_http_10 */
 
-    NULL,                        /* get_target_uid */
-    NULL,                        /* get_target_gid */
+    .get_target_uid = NULL,                  /* get_target_uid */
+    .get_target_gid = NULL,                  /* get_target_gid */
 
-    NULL,                        /* input_filter */
+    .input_filter = NULL,                    /* input_filter */
 
-    NULL,                        /* ini_defaults */
-    0,                           /* phpinfo_as_text */
+    .ini_defaults = NULL,                    /* ini_defaults */
+    .phpinfo_as_text = 0,                    /* phpinfo_as_text */
 
-    NULL,                        /* ini_entries */
-    NULL,                        /* additional_functions */
-    NULL,                        /* input_filter_init */
+    .ini_entries = NULL,                     /* ini_entries */
+    .additional_functions = NULL,            /* additional_functions */
+    .input_filter_init = NULL,               /* input_filter_init */
+
 #if (PHP_VERSION_ID >= 80500)
-    NULL,                        /* pre_request_init */
+    .pre_request_init = NULL,                /* pre_request_init */
 #endif
 };
 
